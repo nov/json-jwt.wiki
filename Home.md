@@ -1,12 +1,12 @@
 # JSON::JWT
 
-## Install
+Install
 
 ```
 gem install json-jwt
 ```
 
-## Require
+Require
 
 ```
 require 'json/jwt'
