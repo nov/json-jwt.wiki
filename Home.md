@@ -12,13 +12,13 @@ Require
 require 'json/jwt'
 ```
 
-## JSON Web Token
+## JSON Web Token (JWT)
 
 
-## JSON Web Signature
+## JSON Web Signature (JWS)
 
 
-## JSON Web Encryption
+## JSON Web Encryption (JWE)
 
 
-## JSON Web Key & JSON Web Key Set
+## JSON Web Key (JWK) & JSON Web Key Set (JWKS)
