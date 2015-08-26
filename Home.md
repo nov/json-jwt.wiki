@@ -8,7 +8,7 @@ gem install json-jwt
 
 Require
 
-```
+```ruby
 require 'json/jwt'
 ```
 
