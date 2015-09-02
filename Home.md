@@ -66,6 +66,10 @@ jwt.as_json(syntax: :general)
 jwt.as_json(syntax: :flattened)
 ```
 
+NOTE:
+Theoretically, JWT is defined as always Compact-Seiralized, so that JSON-Serialized one isn't JWT in its definition.
+Only JWS and JWE spec define JSON Serialization.
+
 
 ## JSON Web Signature (JWS)
 
