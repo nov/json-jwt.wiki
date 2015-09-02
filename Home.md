@@ -48,11 +48,22 @@ jwt.header # => {typ: :JWT, alg: :RS256, kid: 'default-key'}
 
 ### Serialization
 
-Simply call `JSON::JWT#to_s`
+Simply call `JSON::JWT#to_s`.
+
+#### Compact Serialization
 
 ```ruby
 jwt.to_s
 # => 'eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0.eyJpc3MiOiJub3YiLCJleHAiOjE0NDExNzk0NDEsIm5iZiI6MTQ0MDU3NDY0MX0.'
+```
+
+#### JSON Serialization
+
+This gem also supports JWS/JWE Flattened and General JSON Serialization, multiple signature isn't supported though.
+
+```ruby
+jwt.as_json(syntax: :general)
+jwt.as_json(syntax: :flattened)
 ```
 
 
