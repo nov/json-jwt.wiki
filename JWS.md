@@ -8,8 +8,6 @@ How to generate a `JSON::JWT` instance is described in [[JWT|JWT]].
 
 For historical reasons, `HS256` is the default when signing, but I recommend you to use `RS256` if possible.
 
-Using shared key isn't a good choice for assertion signature in general.
-
 ### HMAC-SHA***
 
 ```ruby
@@ -43,7 +41,7 @@ jwt.sign(private_key, :ES512)
 
 ## Verifying
 
-`JSON::JWT#decode(jwt_string, key)` is for decoding and verifying compact-seiralized JWT string.
+`JSON::JWT#decode(jwt_string, key)` is for decoding and verifying compact-seiralized JWT/JWS token.
 
 ```ruby
 public_key = JSON::JWK.new(
@@ -60,6 +58,15 @@ You can also skip signature verification at decoding, then verify the signature 
 jwt = JSON::JWT.decode 'eyJ...', :skip_verification
 # DO SOMETHING
 jwt.verify! public_key
+```
+
+## Serialization
+
+Follow [[JWT|JWT]]'s Serialization section.
+
+```ruby
+jws = jwt.sign(private_key, :RS256)
+jws.to_s # => "eyJ..."
 ```
 
 ## Supported Signing Algorithms
