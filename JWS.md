@@ -91,13 +91,11 @@ jwt.sign(private_key, :ES512)
 `JSON::JWT#decode(jwt_string, key)` is for decoding and verifying compact-seiralized JWT string.
 
 ```ruby
-public_key = OpenSSL::PKey::RSA.new <<-PEM
------BEGIN RSA PUBLIC KEY-----
-MIIBCgKCAQEAx9vNhcvSrxjsegZAAo4OEuoZOV/oxINEeWneJYczS80/bQ1J6lSS
- :
------END RSA PUBLIC KEY-----
-PEM
-
+public_key = JSON::JWK.new(
+  kty: 'RSA',
+  e: 'AQAB',
+  n: '0OIOijENzP0A...'
+)
 jwt = JSON::JWT.decode 'eyJ...', public_key
 ```
 
