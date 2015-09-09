@@ -1,5 +1,9 @@
 # JSON Web Token (JWT)
 
+`JSON::JWT` class is for [RFC7519](https://tools.ietf.org/html/rfc7519), and it's the core of this gem.
+
+Basically, you'll generate an `JSON::JWT` instance, then sing and/or encrypt it using [[JWS|JWS]] and [[JWE|JWE]].
+
 ## Generation
 
 `JSON::JWT` is a subclass of `ActiveSupport::HashWithIndifferentAccess`, so you can initialize it in `ActiveSupport::HashWithIndifferentAccess` way, and access any `claims` via `JSON::JWT#[]` like a `Hash` instance.

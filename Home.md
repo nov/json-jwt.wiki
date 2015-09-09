@@ -22,4 +22,4 @@ For details, please read these pages.
 * [[JSON Web Signature (JWS)|JWS]]
 * [[JSON Web Encryption (JWE)|JWE]]
 * [[JSON Web Key (JWK)|JWK]]
-* [[JSON Web Key Set (JWKS)|JWKS]]
+* [[JSON Web Key Set (JWKs)|JWK-Set]]
