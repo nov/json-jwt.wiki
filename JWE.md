@@ -1,4 +1,4 @@
-# JSON Web Signature (JWS)
+# JSON Web Encryption (JWE)
 
 ## Encrypting
 
