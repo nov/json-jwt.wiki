@@ -1,50 +1,5 @@
 # JSON Web Signature (JWS)
 
-## Supported Signing Algorithms
-
-These values are supported as signing algorithms.
-
-* `HS256` (HMAC-SHA256)
-* `HS384` (HMAC-SHA384)
-* `HS512` (HMAC-SHA512)
-* `RS256` (RSA-SHA256)
-* `RS384` (RSA-SHA384)
-* `RS512` (RSA-SHA512)
-* `ES256` (ECDSA-SHA256)
-* `ES384` (ECDSA-SHA384)
-* `ES512` (ECDSA-SHA512)
-
-These 3 are not supported.
-
-* `PS256`
-* `PS384`
-* `PS512`
-
-For each algorithm details, read [[[RFC7518] JSON Web Algorithms (JWA)|https://tools.ietf.org/html/rfc7518]].
-
-If you don't sign your JWT, then `none` is used.
-
-## Key Representation
-
-Supported key representations are
-
-* `String` (for shared key)
-* `OpenSSL::PKey::RSA`
-* `OpenSSL::PKey::EC`
-* `JSON::JWK`
-* `JSON::JWK::Set`
-* `:skip_verification` # NOTE: magic word for skipping signature verification
-
-For HMAC keys, `String`, `JSON::JWK` and `JSON::JWK::Set` instances are available.
-
-For RSA/ECDSA keys, `OpenSSL::PKey::RSA`, `OpenSSL::PKey::EC`, `JSON::JWK` and `JSON::JWK::Set` instances are available.
-
-String-represented RSA/ECDSA keys are not supported.
-
-`JSON::JWK::Set` key works only when your JWT header includes `kid` attributes.
-
-About `JSON::JWK` and `JSON::JWK::Set`, please read [[JWK|JWK]].
-
 ## Signing
 
 In this gem, you'll generate a `JSON::JWT` instance, then call `JSON::JWT#sign(key, algorithm)`.
@@ -106,3 +61,48 @@ jwt = JSON::JWT.decode 'eyJ...', :skip_verification
 # DO SOMETHING
 jwt.verify! public_key
 ```
+
+## Supported Signing Algorithms
+
+These values are supported as signing algorithms.
+
+* `HS256` (HMAC-SHA256)
+* `HS384` (HMAC-SHA384)
+* `HS512` (HMAC-SHA512)
+* `RS256` (RSA-SHA256)
+* `RS384` (RSA-SHA384)
+* `RS512` (RSA-SHA512)
+* `ES256` (ECDSA-SHA256)
+* `ES384` (ECDSA-SHA384)
+* `ES512` (ECDSA-SHA512)
+
+These 3 are not supported.
+
+* `PS256`
+* `PS384`
+* `PS512`
+
+For each algorithm details, read [[[RFC7518] JSON Web Algorithms (JWA)|https://tools.ietf.org/html/rfc7518]].
+
+If you don't sign your JWT, then `none` is used.
+
+## Key Representation
+
+Supported key representations are
+
+* `String` (for shared key)
+* `OpenSSL::PKey::RSA`
+* `OpenSSL::PKey::EC`
+* `JSON::JWK`
+* `JSON::JWK::Set`
+* `:skip_verification` # NOTE: magic word for skipping signature verification
+
+For HMAC keys, `String`, `JSON::JWK` and `JSON::JWK::Set` instances are available.
+
+For RSA/ECDSA keys, `OpenSSL::PKey::RSA`, `OpenSSL::PKey::EC`, `JSON::JWK` and `JSON::JWK::Set` instances are available.
+
+String-represented RSA/ECDSA keys are not supported.
+
+`JSON::JWK::Set` key works only when your JWT header includes `kid` attributes.
+
+About `JSON::JWK` and `JSON::JWK::Set`, please read [[JWK|JWK]].
