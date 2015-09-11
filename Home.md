@@ -62,7 +62,7 @@ end
 
 NOTE: implement `verify` by your own.
 
-## Sing then Encrypt
+## Sign then Encrypt
 
 ### Encode
 
