@@ -47,9 +47,9 @@ claims = {
   exp: 1441949736
 }
 
-id_token = jwJSON::JWT.new(claims).sign(private_key, :RS256)
+id_token = JSON::JWT.new(claims).sign(private_key, :RS256)
 id_token.kid = private_key.to_jwk.thumbprint
-id_token = jws.to_s
+id_token.to_s # => "eyJ.."
 ```
 
 ### Decode & Verify
