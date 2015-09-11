@@ -66,7 +66,7 @@ unless (
   id_token[:aud] == expected_aud &&
   id_token[:sub].present? &&
   id_token[:nonce] == expected_nonce &&
-  id_token[:iat].between?(5.minutes.ago, Time.now) &&
+  id_token[:iat].between?(30.seconds.ago, Time.now) &&
   id_token[:exp] > Time.now
 )
   raise 'ID Token Verification Failed!'
