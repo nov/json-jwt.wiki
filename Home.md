@@ -43,8 +43,8 @@ claims = {
   sub: '1061b047368a15d92ccd882b964a3aa4',
   aud: 'c136b3a6d4f1060316a84af73347ce18',
   nonce: 'b8c5c105b2bfd04516a13f593a91e140',
-  iat: 1441949362,
-  exp: 1441949736
+  iat: Time.now,
+  exp: 5.minutes.from_now
 }
 
 id_token = JSON::JWT.new(claims).sign(private_key, :RS256)
