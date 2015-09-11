@@ -31,6 +31,13 @@ For details, please read these pages.
 ### Generate
 
 ```ruby
+private_key = OpenSSL::PKey::RSA.new <<-PEM
+-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEAyBKIFSH8dP6bDkGBziB6RXTTfZVTaaNSWNtIzDmgRFi6FbLo
+ :
+-----END RSA PRIVATE KEY-----
+PEM
+
 claims = {
   iss: 'https://idp.example.com',
   sub: '1061b047368a15d92ccd882b964a3aa4',
@@ -39,22 +46,28 @@ claims = {
   iat: 1441949362,
   exp: 1441949736
 }
-jwt = JSON::JWT.new claims
-jws = jwt.sign rsa_private_key
+
+id_token = jwJSON::JWT.new(claims).sign(private_key, :RS256)
+id_token.kid = private_key.to_jwk.thumbprint
 id_token = jws.to_s
 ```
 
 ### Decode & Verify
 
 ```ruby
-jwt = JSON::JWT.decode id_token, rsa_public_key
+jwk_set = JSON::JWK::Set.new(
+  JSON.parse(
+    RsetClient.get(idp_jwks_url)
+  )
+)
+id_token = JSON::JWT.decode id_token_string, jwk_set
 unless (
-  jwt[:iss] == expected_iss &&
-  jwt[:aud] == expected_aud &&
-  jwt[:sub].present? &&
-  jwt[:nonce] == expected_nonce &&
-  jwt[:iat].between?(5.minutes.ago, Time.now) &&
-  jwt[:exp] > Time.now
+  id_token[:iss] == expected_iss &&
+  id_token[:aud] == expected_aud &&
+  id_token[:sub].present? &&
+  id_token[:nonce] == expected_nonce &&
+  id_token[:iat].between?(5.minutes.ago, Time.now) &&
+  id_token[:exp] > Time.now
 )
   raise 'ID Token Verification Failed!'
 end
