@@ -28,7 +28,7 @@ For details, please read these pages.
 
 ## OpenID Connect ID Token
 
-### Encode
+### Generate
 
 ```ruby
 claims = {
@@ -44,7 +44,7 @@ jws = jwt.sign rsa_private_key
 id_token = jws.to_s
 ```
 
-### Decode
+### Decode & Verify
 
 ```ruby
 jwt = JSON::JWT.decode id_token, rsa_public_key
@@ -60,22 +60,24 @@ unless (
 end
 ```
 
-NOTE: implement `verify` by your own.
+## Singed and Encrypted JWT
 
-## Sign then Encrypt
-
-### Encode
+### Sign then Encrypt
 
 ```ruby
+payload = {
+  foo: 'bar'
+}
 jwt = JSON::JWT.new payload
 jws = jwt.sign sender_private_key
 jwe = jws.encrypt recipient_public_key
 jwe.to_s
 ```
 
-### Decode
+### Decrypt then Verify
 
 ```ruby
 jwe = JSON::JWT.decode jwe_string, recipient_private_key
-payload = JSON::JWT.decode jwe.plain_text, sender_public_key
+jwt = JSON::JWT.decode jwe.plain_text, sender_public_key
+jwt[:foo] # => 'bar'
 ```
