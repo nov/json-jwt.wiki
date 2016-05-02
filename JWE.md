@@ -40,7 +40,7 @@ jws = JSON::JWT.decode jwe.plain_text, :skip_verification
 You can also decode without decryption, then decrypt it later.
 
 ```ruby
-jwe = JSON::JWT.decode 'eyJ...', :skip_decription
+jwe = JSON::JWT.decode 'eyJ...', :skip_decryption
 jwe.plain_text # => nil
 
 jwe.decrypt! private_key
