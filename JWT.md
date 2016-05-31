@@ -58,7 +58,7 @@ jwt.as_json(syntax: :flattened)
 
 ## Decoding
 
-`JSON::JWT#decode(token, key)` decodes both compact-seiralized and json-serialized JWT/JWS/JWE tokens.
+`JSON::JWT#decode(token, key)` decodes both compact-serialized and json-serialized JWT/JWS/JWE tokens.
 
 If you didn't specify magic symbol (`:skip_verification` and `:skip_decription`), and the token is signed/encrypted, then `JSON::JWT#decode` also verify/decrypt it using given `key`.
 
@@ -68,7 +68,7 @@ Each token includes algorithm information in its header, so you don't need to sp
 JSON::JWT.decode 'eyJ..', 'secret'
 ```
 
-If the token is not sined nor encrypted, omit `key`.
+If the token is not signed nor encrypted, omit `key`.
 
 ```ruby
 JSON::JWT.decode 'eyJ..'
