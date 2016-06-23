@@ -43,7 +43,8 @@ private_key = OpenSSL::PKey::RSA.generate(2048)
 private_key.to_jwk
 ```
 
-You can set `kid` or any extensional attributes by passing option hash as 2nd argument.
+You can set `kid` or any extensional attributes by passing option hash as 2nd argument.  
+If explicit `kid` isn't given, this gem tries to caluculate JWK thumbprint value and set it as the default `kid`.
 
 ```ruby
 JSON::JWK.new(

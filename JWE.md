@@ -4,6 +4,8 @@
 
 Call `JSON::JWT#encrypt(key, algorithm, encryption_method)`.
 
+When the given key is a `JSON::JWK` instance, and it has `kid`, then generated `JSON::JWE` instance has the same `kid` value in its header automatically.
+
 ```ruby
 public_key = OpenSSL::PKey::RSA.new <<-PEM
 -----BEGIN RSA PUBLIC KEY-----

@@ -6,13 +6,16 @@ In this gem, you'll generate a `JSON::JWT` instance, then call `JSON::JWT#sign(k
 
 How to generate a `JSON::JWT` instance is described in [[JWT|JWT]].
 
-For historical reasons, `HS256` is the default when signing, but I recommend you to use `RS256` if possible.
+If `algorithm` is ommited, `RS256` will be used as default.  
+(For historical reasons, `HS256` is the default when a String key is given.)
+
+When the given key is a `JSON::JWK` instance, and it has `kid`, then generated `JSON::JWS` instance has the same `kid` value in its header automatically.
 
 ### HMAC-SHA***
 
 ```ruby
 shared_key = 'shared-key'
-jwt.sign(shared_key) # HS256 is the default
+jwt.sign(shared_key) # HS256 is the default when a String key is given
 jwt.sign(shared_key, :HS384)
 jwt.sign(shared_key, :HS512)
 ```
@@ -21,7 +24,7 @@ jwt.sign(shared_key, :HS512)
 
 ```ruby
 private_key = OpenSSL::PKey::RSA.new(2048)
-jwt.sign(private_key, :RS256)
+jwt.sign(private_key) # RS256 is the default
 jwt.sign(private_key, :RS384)
 jwt.sign(private_key, :RS512)
 ```
