@@ -58,7 +58,7 @@ id_token.to_s # => "eyJ.."
 ```ruby
 jwk_set = JSON::JWK::Set.new(
   JSON.parse(
-    RsetClient.get(idp_jwks_url)
+    RestClient.get(idp_jwks_url)
   )
 )
 id_token = JSON::JWT.decode id_token_string, jwk_set
