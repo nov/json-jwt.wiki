@@ -47,8 +47,9 @@ claims = {
   exp: 5.minutes.from_now
 }
 
-id_token = JSON::JWT.new(claims).sign(private_key, :RS256)
+id_token = JSON::JWT.new(claims)
 id_token.kid = private_key.to_jwk.thumbprint
+id_token = id_token.sign(private_key, :RS256)
 id_token.to_s # => "eyJ.."
 ```
 
