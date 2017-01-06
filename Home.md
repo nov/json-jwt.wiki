@@ -74,6 +74,13 @@ unless (
 end
 ```
 
+### Decode without verifying (not recommended, use for debugging only)
+
+```ruby
+id_token = JSON::JWT.decode id_token_string, :skip_verification
+puts id_token.to_json
+```
+
 ## Singed and Encrypted JWT
 
 ### Sign then Encrypt
