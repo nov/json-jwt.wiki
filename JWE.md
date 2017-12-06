@@ -39,6 +39,13 @@ jwe.plain_text # => 'eyJ..'
 jws = JSON::JWT.decode jwe.plain_text, :skip_verification
 ```
 
+You can explicitly specify expected enc & alg.  
+If you didn't specify the alg, this gem automatically detect it from given JWT header and class of given public key / secret instance.
+
+```ruby
+jwe = JSON::JWT.decode 'eyJ...', private_key, :'RSA-OAEP', :A256GCM 
+```
+
 You can also decode without decryption, then decrypt it later.
 
 ```ruby

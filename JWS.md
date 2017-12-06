@@ -11,7 +11,7 @@ If `algorithm` is ommited, `RS256` will be used as default.
 
 When the given key is a `JSON::JWK` instance, and it has `kid`, then generated `JSON::JWS` instance has the same `kid` value in its header automatically.
 
-### HMAC-SHA***
+### HMAC***
 
 ```ruby
 shared_key = 'shared-key'
@@ -20,13 +20,22 @@ jwt.sign(shared_key, :HS384)
 jwt.sign(shared_key, :HS512)
 ```
 
-### RSA-SHA***
+### RSA***
 
 ```ruby
 private_key = OpenSSL::PKey::RSA.new(2048)
 jwt.sign(private_key) # RS256 is the default
 jwt.sign(private_key, :RS384)
 jwt.sign(private_key, :RS512)
+```
+
+### RSA-PSS***
+
+```ruby
+private_key = OpenSSL::PKey::RSA.new(2048)
+jwt.sign(private_key, :PS256)
+jwt.sign(private_key, :PS384)
+jwt.sign(private_key, :PS512)
 ```
 
 ### ECDSA-SHA
@@ -53,6 +62,13 @@ public_key = JSON::JWK.new(
   n: '0OIOijENzP0A...'
 )
 jwt = JSON::JWT.decode 'eyJ...', public_key
+```
+
+You can explicitly specify expected alg.  
+If you didn't specify the alg, this gem automatically detect it from given JWT header and class of given public key / secret instance.
+
+```ruby
+jwt = JSON::JWT.decode 'eyJ...', public_key, :PS256
 ```
 
 You can also skip signature verification at decoding, then verify the signature later by calling `JSON::JWS#verify!(key)`.
@@ -82,15 +98,14 @@ These values are supported as signing algorithms.
 * `RS256` (RSA-SHA256)
 * `RS384` (RSA-SHA384)
 * `RS512` (RSA-SHA512)
+* `PS256` (RSAPSS-SHA256)
+* `PS384` (RSAPSS-SHA384)
+* `PS512` (RSAPSS-SHA512)
 * `ES256` (ECDSA-SHA256)
 * `ES384` (ECDSA-SHA384)
 * `ES512` (ECDSA-SHA512)
 
-These 3 are not supported.
-
-* `PS256`
-* `PS384`
-* `PS512`
+NOTE: You need OpenSSL gem v2.1.0+ to use `PS256`, `PS384` and `PS512`.
 
 For each algorithm details, read [[[RFC7518] JSON Web Algorithms (JWA)|https://tools.ietf.org/html/rfc7518]].
 
