@@ -60,7 +60,7 @@ jwt.as_json(syntax: :flattened)
 
 `JSON::JWT#decode(token, key)` decodes both compact-serialized and json-serialized JWT/JWS/JWE tokens.
 
-If you didn't specify magic symbol (`:skip_verification` and `:skip_decription`), and the token is signed/encrypted, then `JSON::JWT#decode` also verify/decrypt it using given `key`.
+If you didn't specify magic symbol (`:skip_verification` and `:skip_decryption`), and the token is signed/encrypted, then `JSON::JWT#decode` also verify/decrypt it using given `key`.
 
 Each token includes algorithm information in its header, so you don't need to specify which algorithms you want to use to verify/decrypt it.
 
