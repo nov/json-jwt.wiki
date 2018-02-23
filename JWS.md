@@ -24,7 +24,7 @@ jwt.sign(shared_key, :HS512)
 
 ```ruby
 private_key = OpenSSL::PKey::RSA.new(2048)
-jwt.sign(private_key) # RS256 is the default
+jwt.sign(private_key) # RS256 is the default when a RSA private key is given
 jwt.sign(private_key, :RS384)
 jwt.sign(private_key, :RS512)
 ```
@@ -42,12 +42,15 @@ jwt.sign(private_key, :PS512)
 
 ```ruby
 private_key = OpenSSL::PKey::EC.new('prime256v1').generate_key
+jwt.sign(private_key) # ES256 is auto-detected when prime256v1 key is given
 jwt.sign(private_key, :ES256)
 
 private_key = OpenSSL::PKey::EC.new('secp384r1').generate_key
+jwt.sign(private_key) # ES384 is auto-detected when secp384r1 key is given
 jwt.sign(private_key, :ES384)
 
 private_key = OpenSSL::PKey::EC.new('secp521r1').generate_key
+jwt.sign(private_key) # ES512 is auto-detected when secp521r1 key is given
 jwt.sign(private_key, :ES512)
 ```
 
