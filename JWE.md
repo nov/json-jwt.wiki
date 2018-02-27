@@ -74,11 +74,11 @@ These values are supported as key encryption algorithms.
 * `RSA1_5` (default)
 * `RSA-OAEP`
 * `dir`
+* `A128KW`
+* `A256KW`
 
 These are not supported.
 
-* `A128KW`
-* `A256KW`
 * `ECDH-ES`
 * `ECDH-ES+A128KW`
 * `ECDH-ES+A256KW`
