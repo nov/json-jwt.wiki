@@ -25,9 +25,9 @@ Just call `JSON::JWK::Set#to_json`.
 ## Fetching
 
 ```ruby
-# OPTION: by setting cache, JWKs are cached by kid.
-# JSON::JWK::Set::Fetcher.cache = Rails.cache
+# NOTE: Optionally by setting cache instance, JWKs are cached by kid.
+JSON::JWK::Set::Fetcher.cache = Rails.cache
 
-JSON::JWK::Set::Fetcher.fetch(jwks_uri, kid: kid) # => returns JSON::JWK
+JSON::JWK::Set::Fetcher.fetch(jwks_uri, kid: kid) # => returns JSON::JWK instance or raise JSON::JWK::Set::KidNotFound
 JSON::JWK::Set::Fetcher.fetch(jwks_uri, kid: kid, auto_detect: false) # => => returns JSON::JWK::Set
 ```
