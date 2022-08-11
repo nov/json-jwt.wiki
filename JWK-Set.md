@@ -21,3 +21,13 @@ JSON::JWK::Set.new(
 ## Decoding
 
 Just call `JSON::JWK::Set#to_json`.
+
+## Fetching
+
+```ruby
+# OPTION: by setting cache, JWKs are cached by kid.
+# JSON::JWK::Set::Fetcher.cache = Rails.cache
+
+JSON::JWK::Set::Fetcher.fetch(jwks_uri, kid: kid) # => returns JSON::JWK
+JSON::JWK::Set::Fetcher.fetch(jwks_uri, kid: kid, auto_detect: false) # => => returns JSON::JWK::Set
+```
