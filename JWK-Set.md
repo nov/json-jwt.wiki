@@ -18,9 +18,20 @@ JSON::JWK::Set.new(
 )
 ```
 
+To encode to JSON, call `JSON::JWK::Set#to_json`.
+
 ## Decoding
 
-Just call `JSON::JWK::Set#to_json`.
+```ruby
+jwks_json = JSON.parse jwks_string
+JSON::JWK::Set.new jwks_json
+```
+
+## Detecting by kid
+
+```ruby
+jwks[kid]
+```
 
 ## Fetching
 
