@@ -27,7 +27,7 @@ jwks_json = JSON.parse jwks_string
 JSON::JWK::Set.new jwks_json
 ```
 
-## Detecting by kid
+## Detecting
 
 ```ruby
 jwks[kid]
